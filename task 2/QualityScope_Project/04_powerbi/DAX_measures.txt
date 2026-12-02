@@ -1,0 +1,19 @@
+QualityScope - Power BI measures (create with: right-click batch_log > New measure)
+
+FPY % = DIVIDE(SUM('inspection'[units_passed_first_time]), SUM('batch_log'[units_produced]))
+Defect ppm = DIVIDE(SUM('inspection'[defect_count]), SUM('inspection'[units_inspected])) * 1000000
+Scrap % = DIVIDE(SUM('inspection'[units_scrapped]), SUM('batch_log'[units_produced]))
+Rework Rate = DIVIDE(SUM('inspection'[units_reworked]), SUM('batch_log'[units_produced]))
+FPY Target = 0.95
+
+Format FPY %, Scrap % and Rework Rate as Percentage (Measure tools > Format).
+
+Relationships (Model view), all on batch_id, One to one, cross filter Both:
+  batch_log - inspection
+  batch_log - machine_events
+  batch_log - batch_alerts
+
+Alert table (Page 2): fields from batch_alerts (batch_id, line_id, shift_id, supplier_id, ppm, alert),
+visual filter: alert = WARNING and CRITICAL (84 rows).
+
+Put your saved QualityScope.pbix in this folder.
